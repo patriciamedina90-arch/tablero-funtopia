@@ -1,0 +1,429 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="ft.css">
+
+<div class="ft" lang="es" data-read="">
+  <header id="encabezado" class="ft-head">
+    <div class="ft-head-row">
+      <div>
+        <p class="ft-eyebrow">FUNTOPIA DISTRIBUITOR, C.A. · Tablero administrativo</p>
+        <h1>Cómo está la empresa hoy</h1>
+      </div>
+      <p class="ft-fresh" data-draw="frescura" data-source="facturas bancos egresos">—</p>
+    </div>
+    <p class="ft-lead" data-source="facturas">Entre <b data-draw="r-desde">—</b> y <b data-draw="r-hasta">—</b> facturaste <b data-draw="r-fact">—</b> USD en <b data-draw="r-n">—</b> documentos, sin contar anulados ni notas de entrega. Hoy tienes <b data-draw="r-pc">—</b> USD por cobrar, y <b data-draw="r-venc">—</b> USD ya pasaron sus 15 días desde la entrega. En los bancos hay <b data-draw="r-sin">—</b> movimientos sin soporte.</p>
+    <p class="ft-lead" data-source="flujo"><span data-draw="r-fl-modo"></span><span class="ft-fl-sin">Si todo sigue como en los últimos meses, en <b data-draw="r-fl-sem">—</b> semanas se juntarían <b data-draw="r-fl-fin">—</b> para comprar divisas o pagar proveedores; la semana más apretada cerraría con <b data-draw="r-fl-min">—</b>.</span><span class="ft-fl-con" hidden="">Si todo sigue como en los últimos meses y restando las compras de divisas, en <b data-draw="r-fl-sem">—</b> semanas la caja cerraría con <b data-draw="r-fl-fin">—</b>; la semana más apretada cerraría con <b data-draw="r-fl-min">—</b>.</span></p>
+  </header>
+
+  <section id="aviso" class="ft-strip" aria-label="Resumen de alertas" data-source="alertas">
+    <button type="button" class="ft-chip ft-bad" data-ir="alertas" data-nivel="Urgente"><b data-draw="n-urg">—</b> urgentes</button>
+    <button type="button" class="ft-chip ft-warn" data-ir="alertas" data-nivel="Importante"><b data-draw="n-imp">—</b> importantes</button>
+    <button type="button" class="ft-chip" data-ir="alertas" data-nivel="Para revisar"><b data-draw="n-rev">—</b> para revisar</button>
+    <span class="ft-strip-top" data-draw="strip-top">—</span>
+  </section>
+
+  <nav class="ft-tabs" role="tablist" aria-label="Secciones">
+    <button type="button" class="ft-tab" role="tab" id="tab-resumen" aria-controls="resumen" aria-selected="true">Inicio</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-alertas" aria-controls="alertas" aria-selected="false">Alertas <span class="ft-badge" data-draw="badge-alertas" hidden=""></span></button>
+    <button type="button" class="ft-tab" role="tab" id="tab-flujo" aria-controls="flujo" aria-selected="false">Flujo de caja</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-cxc" aria-controls="cxc" aria-selected="false">Por cobrar</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-clientes" aria-controls="clientes" aria-selected="false">Clientes</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-facturas" aria-controls="facturas" aria-selected="false">Facturas</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-bancos" aria-controls="bancos" aria-selected="false">Bancos</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-conciliacion" aria-controls="conciliacion" aria-selected="false">Conciliación</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-soporte" aria-controls="soporte" aria-selected="false">Sin soporte</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-whatsapp" aria-controls="whatsapp" aria-selected="false">Egresos WhatsApp</button>
+    <button type="button" class="ft-tab" role="tab" id="tab-cuadre" aria-controls="cuadre" aria-selected="false">Cuadre con el Excel</button>
+  </nav>
+
+  <section id="filtros" class="ft-filtros" aria-label="Filtros generales">
+    <div class="ft-campo"><label for="f-q">Buscar</label><input id="f-q" type="search" placeholder="Cliente, factura, referencia, RIF…" autocomplete="off"></div>
+    <div class="ft-campo"><label for="f-desde">Desde</label><select id="f-desde" class="dash-select" data-draw="sel-desde" data-source="facturas"></select></div>
+    <div class="ft-campo"><label for="f-hasta">Hasta</label><select id="f-hasta" class="dash-select" data-draw="sel-hasta" data-source="facturas"></select></div>
+    <details class="ft-mas">
+      <summary>Más filtros</summary>
+      <div class="ft-mas-grid">
+        <div class="ft-campo"><label for="f-banco">Banco</label>
+          <select id="f-banco" class="dash-select"><option value="">Todos</option><option value="Banesco">Banesco</option><option value="Banco Activo">Banco Activo</option><option value="Banplus">Banplus</option></select></div>
+        <div class="ft-campo"><label for="f-estado">Estado de la factura</label>
+          <select id="f-estado" class="dash-select"><option value="">Todos</option><option value="Por cobrar">Por cobrar</option><option value="Pagada">Pagada</option><option value="Pagada sin monto">Pagada sin monto</option><option value="Anulada">Anulada</option><option value="Consignación">Consignación</option><option value="Sin monto">Sin monto</option><option value="Nota de entrega">Nota de entrega (no se cobra)</option><option value="Sin control de pago">Sin control de pago (ene a oct 2025)</option></select></div>
+        <div class="ft-campo"><label for="f-precio">Precio por unidad</label>
+          <select id="f-precio" class="dash-select"><option value="">Todos</option><option value="3.04">3,04</option><option value="3.23">3,23</option><option value="3.8">3,80</option><option value="otro">Otro o sin dato</option></select></div>
+        <div class="ft-campo"><label for="f-agente">Agente de retención</label>
+          <select id="f-agente" class="dash-select"><option value="">Todos</option><option value="si">Sí (paga 25 % del IVA)</option><option value="no">No (paga el IVA completo)</option></select></div>
+        <div class="ft-campo"><label for="f-tipo">Tipo de documento</label>
+          <select id="f-tipo" class="dash-select"><option value="">Todos</option><option value="Factura">Factura</option><option value="Nota de entrega">Nota de entrega</option><option value="Nota serie AR">Nota serie AR</option><option value="Nota de consignación">Nota de consignación</option><option value="Sin número">Sin número</option></select></div>
+      </div>
+    </details>
+    <button type="button" id="f-limpiar" class="ft-btn">Limpiar filtros</button>
+    <p class="ft-activos" data-draw="activos">—</p>
+  </section>
+
+  <!-- ================= INICIO ================= -->
+  <section id="resumen" class="ft-panel" role="tabpanel" aria-labelledby="tab-resumen">
+    <div class="ft-two-ini">
+      <section class="ft-sec ft-box" id="ini-urgente">
+        <h2>Lo que hay que atender</h2>
+        <div class="ft-alist" data-draw="ini-alertas" data-source="alertas"></div>
+        <button type="button" class="ft-btn" data-ir="alertas">Ver todas las alertas</button>
+      </section>
+      <section class="ft-sec ft-box" id="ini-caja">
+        <h2>Caja en las próximas semanas</h2>
+        <div class="ft-mini" data-source="flujo">
+          <div><p class="ft-kpi-label">Hoy</p><p class="ft-kpi-value" data-draw="ini-fl-hoy">—</p><p class="ft-kpi-note">saldo de partida</p></div>
+          <div><p class="ft-kpi-label">Punto más bajo</p><p class="ft-kpi-value" data-draw="ini-fl-min">—</p><p class="ft-kpi-note" data-draw="ini-fl-min-n">—</p></div>
+          <div><p class="ft-kpi-label">Al final</p><p class="ft-kpi-value" data-draw="ini-fl-fin">—</p><p class="ft-kpi-note" data-draw="ini-fl-fin-n">—</p></div>
+        </div>
+        <div class="ft-chart ft-chart-sm" data-draw="ini-fl-chart" data-source="flujo"></div>
+        <button type="button" class="ft-btn" data-ir="flujo">Ver el flujo de caja</button>
+      </section>
+    </div>
+
+    <h2 class="ft-group" id="g-ventas">Ventas y cobranza del período</h2>
+    <div class="ft-kpis">
+      <div class="ft-card ft-acento-ok"><p class="ft-kpi-label">Facturado</p><p class="ft-kpi-value" data-draw="k-fact" data-source="facturas">—</p><p class="ft-kpi-note" data-draw="k-fact-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Cobrado según el Excel</p><p class="ft-kpi-value" data-draw="k-cob" data-source="facturas">—</p><p class="ft-kpi-note" data-draw="k-cob-n">—</p></div>
+      <div class="ft-card ft-acento-warn"><p class="ft-kpi-label">Por cobrar hoy</p><p class="ft-kpi-value" data-draw="k-pc" data-source="facturas">—</p><p class="ft-kpi-note" data-draw="k-pc-n">—</p></div>
+      <div class="ft-card ft-acento-bad"><p class="ft-kpi-label">Vencido (más de 15 días desde la entrega)</p><p class="ft-kpi-value" data-draw="k-venc" data-source="facturas">—</p><p class="ft-kpi-note" data-draw="k-sin">—</p></div>
+    </div>
+    <h2 class="ft-group" id="g-bancos">Bancos en el período (bolívares)</h2>
+    <div class="ft-kpis">
+      <div class="ft-card"><p class="ft-kpi-label">Entradas de terceros</p><p class="ft-kpi-value" data-draw="b-ing" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="b-ing-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Salidas a terceros</p><p class="ft-kpi-value" data-draw="b-sal" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="b-sal-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Cobros que cuadran con factura</p><p class="ft-kpi-value" data-draw="b-conc" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="b-conc-n">—</p></div>
+      <div class="ft-card ft-acento-warn"><p class="ft-kpi-label">Movimientos sin soporte</p><p class="ft-kpi-value" data-draw="s-tot" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="s-tot-n">—</p></div>
+    </div>
+
+    <div class="ft-two">
+      <section class="ft-sec">
+        <h2>Facturación por mes</h2>
+        <p>En dólares. Toca una barra para ver solo ese mes. El mes en curso aparece más claro porque aún no cierra.</p>
+        <div class="ft-chart" data-draw="meses-chart" data-source="facturas"></div>
+      </section>
+      <section class="ft-sec">
+        <h2>Entradas y salidas por mes</h2>
+        <p>Millones de bolívares, sin traspasos entre cuentas propias. Toca un mes para filtrar.</p>
+        <div class="ft-legend" aria-hidden="true"><span><i data-draw="leg-ent"></i>Entradas de terceros</span><span><i data-draw="leg-sal"></i>Salidas, impuestos y comisiones</span></div>
+        <div class="ft-chart" data-draw="banco-chart" data-source="bancos"></div>
+      </section>
+    </div>
+
+    <section class="ft-sec">
+      <h2>Saldo y movimiento por banco</h2>
+      <p>En el período elegido. Las entradas y salidas no cuentan los traspasos entre cuentas de FUNTOPIA, que van aparte. Toca un banco para filtrar todo el tablero.</p>
+      <div class="ft-table-wrap">
+        <table class="ft-table" data-source="bancos">
+          <thead><tr><th>Banco</th><th>Cuenta</th><th class="ft-num">Saldo inicial</th><th class="ft-num">Entradas de terceros</th><th class="ft-num">Salidas a terceros</th><th class="ft-num">Traspasos netos</th><th class="ft-num">Saldo final</th><th class="ft-num">Movimientos</th><th>Meses sin estado de cuenta</th></tr></thead>
+          <tbody data-draw="res-bancos-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= ALERTAS ================= -->
+  <section id="alertas" class="ft-panel" role="tabpanel" aria-labelledby="tab-alertas" hidden="">
+    <section class="ft-sec">
+      <h2>Alertas</h2>
+      <p>Lo que conviene atender, de lo más urgente a lo que solo hay que revisar. Se recalculan cada vez que se abre el tablero con los datos de la noche anterior. Cada alerta dice qué hacer y lleva a la pestaña con el detalle.</p>
+    </section>
+    <div class="ft-controles">
+      <div class="ft-campo"><label for="al-area">Tema</label><select id="al-area" class="dash-select" data-draw="al-area" data-source="alertas"></select></div>
+      <div class="ft-campo"><label for="al-nivel">Prioridad</label><select id="al-nivel" class="dash-select"><option value="">Todas</option><option value="Urgente">Urgentes</option><option value="Importante">Importantes</option><option value="Para revisar">Para revisar</option></select></div>
+    </div>
+    <div class="ft-alist" data-draw="alertas-lista" data-source="alertas"></div>
+    <section class="ft-sec" id="vencimientos">
+      <h2>Fechas de impuestos de diciembre</h2>
+      <p>Calendario de contribuyentes especiales 2026 para RIF terminado en 6 (Providencia SNAT/2025/000091). Ana confirma cada declaración y pago; el tablero solo avisa.</p>
+      <div class="ft-table-wrap">
+        <table class="ft-table" data-source="vencimientos" data-row-key="fecha,obligacion">
+          <thead><tr><th data-field="fecha">Fecha</th><th data-field="obligacion">Obligación</th><th data-field="periodo">Período</th><th>Cuándo</th></tr></thead>
+          <tbody data-draw="venc-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= FLUJO DE CAJA ================= -->
+  <section id="flujo" class="ft-panel" role="tabpanel" aria-labelledby="tab-flujo" hidden="">
+    <section class="ft-sec">
+      <h2>Flujo de caja proyectado</h2>
+      <p>Semana a semana, en dólares a la tasa de referencia. Entra lo que falta por cobrar de las facturas emitidas, en la fecha en que cada cliente suele pagar, más las ventas nuevas esperadas. Salen los gastos promedio de los últimos tres meses de banco y los pagos que cargues abajo. Ajusta el escenario para ver qué pasa si las cosas van peor o mejor.</p>
+    </section>
+    <div class="ft-controles" aria-label="Ajustes del flujo">
+      <div class="ft-campo"><label for="fl-sem">Horizonte</label><select id="fl-sem" class="dash-select"><option value="4">4 semanas</option><option value="8">8 semanas</option><option value="13">13 semanas (3 meses)</option></select></div>
+      <div class="ft-campo"><label for="fl-esc">Escenario</label><select id="fl-esc" class="dash-select"><option value="conservador">Conservador</option><option value="base">Base</option><option value="optimista">Optimista</option></select></div>
+      <div class="ft-campo"><label for="fl-ventas">Ventas nuevas por mes (USD)</label><input id="fl-ventas" type="number" min="0" step="1000" placeholder="Automático" inputmode="numeric"></div>
+      <label class="ft-check"><input id="fl-div" type="checkbox"> Restar compras de divisas y transferencias sin RIF</label>
+      <button type="button" id="fl-reset" class="ft-btn">Volver a lo normal</button>
+    </div>
+    <div class="ft-kpis" data-source="flujo">
+      <div class="ft-card"><p class="ft-kpi-label">Saldo de partida</p><p class="ft-kpi-value" data-draw="fl-k-ini">—</p><p class="ft-kpi-note" data-draw="fl-k-ini-n" data-source="saldos">—</p></div>
+      <div class="ft-card ft-acento-ok"><p class="ft-kpi-label">Entradas esperadas</p><p class="ft-kpi-value" data-draw="fl-k-ent">—</p><p class="ft-kpi-note" data-draw="fl-k-ent-n">—</p></div>
+      <div class="ft-card ft-acento-warn"><p class="ft-kpi-label">Salidas esperadas</p><p class="ft-kpi-value" data-draw="fl-k-sal">—</p><p class="ft-kpi-note" data-draw="fl-k-sal-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Saldo al final</p><p class="ft-kpi-value" data-draw="fl-k-fin">—</p><p class="ft-kpi-note" data-draw="fl-k-fin-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Semana más apretada</p><p class="ft-kpi-value" data-draw="fl-k-min">—</p><p class="ft-kpi-note" data-draw="fl-k-min-n">—</p></div>
+    </div>
+    <section class="ft-sec" id="fl-grafico">
+      <h2>Saldo semana a semana</h2>
+      <p>Barras: lo que entra y lo que sale cada semana. Línea: con cuánto cierra la caja. Pasa el dedo o el ratón por una semana para ver el detalle.</p>
+      <div class="ft-legend" aria-hidden="true"><span><i data-draw="leg-fl-e"></i>Entradas</span><span><i data-draw="leg-fl-s"></i>Salidas</span><span><i class="ft-linea"></i>Saldo al cierre</span></div>
+      <div class="ft-chart" data-draw="fl-chart" data-source="flujo"></div>
+    </section>
+    <section class="ft-sec" id="fl-detalle">
+      <h2>Detalle por semana</h2>
+      <p>En dólares. Las semanas van de lunes a domingo.</p>
+      <div class="ft-table-wrap">
+        <table class="ft-table" data-source="flujo" data-row-key="semana">
+          <thead><tr><th data-field="semana">Semana</th><th>Días</th><th class="ft-num" data-field="saldo_inicial">Empieza con</th><th class="ft-num" data-field="cobranza">Cobro de facturas</th><th class="ft-num" data-field="ventas_nuevas">Ventas nuevas</th><th class="ft-num" data-field="otros_ingresos">Otros ingresos</th><th class="ft-num" data-field="entradas">Entradas</th><th class="ft-num" data-field="gastos">Gastos y proveedores</th><th class="ft-num" data-field="impuestos">Impuestos</th><th class="ft-num" data-field="comisiones">Comisiones</th><th class="ft-num" data-field="otras_salidas">Pagos que ya sabes</th><th class="ft-num" data-field="divisas">Compra de divisas</th><th class="ft-num" data-field="salidas">Salidas</th><th class="ft-num" data-field="neto">Neto</th><th class="ft-num" data-field="saldo_final">Cierra con</th></tr></thead>
+          <tbody data-draw="fl-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="ft-two">
+      <section class="ft-sec ft-box" id="fl-saldos">
+        <h2>Saldos de hoy</h2>
+        <p>Escribe lo que hay hoy en cada cuenta y el flujo arranca de ahí. Si no cargas nada, usa el último estado de cuenta. Solo quien edita el tablero puede guardar; tu jefe los ve.</p>
+        <form id="fl-form-saldo" class="ft-form" aria-label="Cargar saldo">
+          <div class="ft-campo"><label for="fs-cuenta">Cuenta</label><select id="fs-cuenta" name="cuenta"><option value="banesco">Banesco (Bs)</option><option value="activo">Banco Activo (Bs)</option><option value="banplus">Banplus (Bs)</option><option value="chase">Chase (USD)</option><option value="efectivo">Efectivo en dólares</option><option value="otra">Otra cuenta</option></select></div>
+          <div class="ft-campo"><label for="fs-saldo">Saldo</label><input id="fs-saldo" name="saldo" inputmode="decimal" placeholder="1.250.000,00" autocomplete="off"></div>
+          <div class="ft-campo"><label for="fs-moneda">Moneda</label><select id="fs-moneda" name="moneda"><option value="Bs">Bs</option><option value="USD">USD</option></select></div>
+          <div class="ft-campo"><label for="fs-fecha">Al día</label><input id="fs-fecha" name="fecha" type="date"></div>
+          <button type="submit" class="ft-btn ft-btn-pri">Guardar saldo</button>
+        </form>
+        <p id="fl-msg-saldo-num" class="ft-note ft-err" hidden="">Escribe el saldo como número, por ejemplo 1.250.000,50.</p>
+        <p id="fl-msg-saldo" class="ft-note ft-err" hidden="">No se guardó. Solo quien puede editar el tablero puede guardar.</p>
+        <p id="fl-ok-saldo" class="ft-note ft-okmsg" hidden="">Guardado.</p>
+        <div data-draw="fl-saldos-lista" data-source="saldos"></div>
+      </section>
+      <section class="ft-sec ft-box" id="fl-compromisos">
+        <h2>Pagos y cobros que ya sabes</h2>
+        <p>Un pago grande a un proveedor, una cuota, un préstamo que entra: agrégalo con su fecha y se suma al flujo de esa semana.</p>
+        <form id="fl-form-comp" class="ft-form" aria-label="Agregar pago o cobro">
+          <div class="ft-campo"><label for="fc-fecha">Fecha</label><input id="fc-fecha" name="fecha" type="date"></div>
+          <div class="ft-campo"><label for="fc-concepto">Concepto</label><input id="fc-concepto" name="concepto" maxlength="120" placeholder="Pago a proveedor" autocomplete="off"></div>
+          <div class="ft-campo"><label for="fc-tipo">Tipo</label><select id="fc-tipo" name="tipo"><option value="Salida">Pago (sale)</option><option value="Entrada">Cobro (entra)</option></select></div>
+          <div class="ft-campo"><label for="fc-monto">Monto</label><input id="fc-monto" name="monto" inputmode="decimal" placeholder="5.000" autocomplete="off"></div>
+          <div class="ft-campo"><label for="fc-moneda">Moneda</label><select id="fc-moneda" name="moneda"><option value="USD">USD</option><option value="Bs">Bs</option></select></div>
+          <button type="submit" class="ft-btn ft-btn-pri">Agregar</button>
+        </form>
+        <p id="fl-msg-comp-num" class="ft-note ft-err" hidden="">Falta la fecha, el concepto o un monto mayor que cero.</p>
+        <p id="fl-msg-comp" class="ft-note ft-err" hidden="">No se guardó. Solo quien puede editar el tablero puede guardar.</p>
+        <p id="fl-ok-comp" class="ft-note ft-okmsg" hidden="">Agregado.</p>
+        <div data-draw="fl-comp-lista" data-source="compromisos"></div>
+      </section>
+    </div>
+    <section class="ft-sec" id="fl-cobros">
+      <h2>Qué facturas se esperan cobrar y cuándo</h2>
+      <p>Cada factura por cobrar con la fecha en que se espera el pago según lo que suele tardar ese cliente desde la entrega. Toca una para ir a sus facturas.</p>
+      <div data-draw="g-fl-cobros" data-source="flujo_cobros"></div>
+    </section>
+    <section class="ft-sec" id="fl-supuestos">
+      <h2>De dónde sale cada número</h2>
+      <div class="ft-table-wrap">
+        <table class="ft-table" data-source="flujo_supuestos" data-row-key="supuesto">
+          <thead><tr><th data-field="supuesto">Supuesto</th><th data-field="valor">Valor</th><th data-field="nota">Cómo se calcula</th></tr></thead>
+          <tbody data-draw="fl-sup-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= FACTURAS ================= -->
+  <section id="facturas" class="ft-panel" role="tabpanel" aria-labelledby="tab-facturas" hidden>
+    <div class="ft-two">
+      <section class="ft-sec">
+        <h2>Clientes que más compran</h2>
+        <p>Facturado en el período. Toca un cliente para filtrar todo el tablero.</p>
+        <div class="ft-chart" data-draw="clientes-chart" data-source="facturas"></div>
+      </section>
+      <section class="ft-sec">
+        <h2>Precio por unidad</h2>
+        <p>Base imponible del período según el precio anotado en Observaciones. Toca para filtrar.</p>
+        <div class="ft-chart" data-draw="precios-chart" data-source="facturas"></div>
+      </section>
+    </div>
+    <section class="ft-sec">
+      <h2>Todas las facturas</h2>
+      <p>Emitidas en el período, con los filtros de arriba. Como en Excel: toca un encabezado para ordenar y escribe en la fila de filtros de cada columna. En las columnas de números puedes escribir &gt;1000, &lt;500 o 100-200.</p>
+      <div data-draw="g-facturas" data-source="facturas"></div>
+    </section>
+  </section>
+
+  <!-- ================= POR COBRAR ================= -->
+  <section id="cxc" class="ft-panel" role="tabpanel" aria-labelledby="tab-cxc" hidden>
+    <div class="ft-two">
+      <section class="ft-sec">
+        <h2>Por cobrar según la entrega</h2>
+        <p>Cada factura vence 15 días después de que el cliente recibe la mercancía. No depende del período.</p>
+        <div class="ft-chart" data-draw="antig-chart" data-source="facturas"></div>
+      </section>
+      <section class="ft-sec">
+        <h2>Quién debe más</h2>
+        <p>Toca una fila para filtrar por ese cliente.</p>
+        <div class="ft-table-wrap">
+          <table class="ft-table" data-source="facturas">
+            <thead><tr><th>Cliente</th><th class="ft-num">Facturas</th><th class="ft-num">Saldo (USD)</th><th>Más atrasada</th></tr></thead>
+            <tbody data-draw="deudores-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <section class="ft-sec">
+      <h2>Facturas por cobrar</h2>
+      <p>Todas las facturas con monto y sin pago registrado, de cualquier mes.</p>
+      <div data-draw="g-cxc" data-source="facturas"></div>
+    </section>
+  </section>
+
+  <!-- ================= CLIENTES ================= -->
+  <section id="clientes" class="ft-panel" role="tabpanel" aria-labelledby="tab-clientes" hidden>
+    <section class="ft-sec">
+      <h2>Ficha de clientes</h2>
+      <p>Una fila por cliente. Facturado y cobrado son del período; por cobrar y vencido son de hoy. Días para pagar: promedio entre la entrega y el pago. Toca un cliente para ver solo lo suyo en todas las pestañas.</p>
+      <div data-draw="g-clientes" data-source="facturas"></div>
+    </section>
+  </section>
+
+  <!-- ================= BANCOS ================= -->
+  <section id="bancos" class="ft-panel" role="tabpanel" aria-labelledby="tab-bancos" hidden>
+    <div class="ft-two">
+      <section class="ft-sec">
+        <h2>En qué se va el dinero</h2>
+        <p>Salidas del período por tipo, sin traspasos propios. Millones de Bs.</p>
+        <div class="ft-chart" data-draw="salidas-chart" data-source="bancos"></div>
+      </section>
+      <section class="ft-sec">
+        <h2>De dónde entra el dinero</h2>
+        <p>Entradas del período por tipo, sin traspasos propios. Millones de Bs.</p>
+        <div class="ft-chart" data-draw="entradas-chart" data-source="bancos"></div>
+      </section>
+    </div>
+    <section class="ft-sec">
+      <h2>Todos los movimientos</h2>
+      <p>Los tres bancos, con los filtros de arriba. El equivalente en USD es aproximado: usa la tasa del Excel más cercana a la fecha.</p>
+      <div data-draw="g-movs" data-source="bancos"></div>
+    </section>
+  </section>
+
+  <!-- ================= CONCILIACION ================= -->
+  <section id="conciliacion" class="ft-panel" role="tabpanel" aria-labelledby="tab-conciliacion" hidden>
+    <div class="ft-kpis" data-draw="conc-kpis" data-source="bancos"></div>
+    <section class="ft-sec">
+      <h2>Egresos del WhatsApp contra el banco</h2>
+      <p>Cada egreso reportado en el chat, con el concepto y el comprobante, cruzado automáticamente con las salidas de los bancos por monto, fecha, banco de origen y referencia.</p>
+      <div class="ft-kpis" data-draw="conc-wa-kpis" data-source="egresos"></div>
+      <div data-draw="g-conc-wa" data-source="egresos"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Salidas del banco con concepto identificado</h2>
+      <p>Salidas que ya tienen concepto: porque cuadran con un egreso del chat, o porque van a un beneficiario que el chat ya identificó (misma cédula o RIF). Todavía necesitan su factura o recibo.</p>
+      <div class="ft-chart" data-draw="concepto-chart" data-source="bancos"></div>
+      <div data-draw="g-concepto" data-source="bancos"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Beneficiarios conocidos</h2>
+      <p>Lo que el agente aprendió del chat: a quién se le paga y por qué. Con esto le pone concepto a las salidas del banco a esas personas, también las de meses anteriores.</p>
+      <div data-draw="g-reglas" data-source="reglas"></div>
+    </section>
+    <div class="ft-two">
+      <section class="ft-sec">
+        <h2>Entradas de terceros según su conciliación</h2>
+        <p>Una entrada cuadra cuando su monto coincide con el pago de una o varias facturas del mismo cliente, con hasta 15 días de diferencia.</p>
+        <div class="ft-chart" data-draw="conc-chart" data-source="bancos"></div>
+      </section>
+      <section class="ft-sec">
+        <h2>Pagos del Excel ubicados en banco</h2>
+        <p>Facturas pagadas en el período según el Excel y si su pago aparece en algún estado de cuenta.</p>
+        <div class="ft-chart" data-draw="ubic-chart" data-source="facturas"></div>
+      </section>
+    </div>
+    <section class="ft-sec">
+      <h2>Entradas sin factura</h2>
+      <p>Pueden ser cobros no anotados, pagos de varios clientes juntos, préstamos, venta de divisas o dinero de los socios. Cada una necesita su soporte.</p>
+      <div data-draw="g-sinfact" data-source="bancos"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Pagos anotados en el Excel que no aparecen en banco</h2>
+      <p>Pueden haber entrado a Chase, a un mes de banco que falta, en efectivo o con otro monto.</p>
+      <div data-draw="g-noubic" data-source="facturas"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Pagos que no cuadran con lo calculado</h2>
+      <p>Diferencia de más de 1 % y de 100 Bs entre lo cobrado y lo calculado en el Excel. Negativo es lo que el cliente aún debe.</p>
+      <div data-draw="g-dif" data-source="facturas"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Traspasos propios sin contrapartida</h2>
+      <p>Movimientos entre cuentas de FUNTOPIA cuya otra mitad no aparece; casi siempre porque falta ese mes del otro banco.</p>
+      <div data-draw="g-trasp" data-source="bancos"></div>
+    </section>
+  </section>
+
+  <!-- ================= SIN SOPORTE ================= -->
+  <section id="soporte" class="ft-panel" role="tabpanel" aria-labelledby="tab-soporte" hidden>
+    <div class="ft-kpis">
+      <div class="ft-card"><p class="ft-kpi-label">Ingresos sin soporte (Bs)</p><p class="ft-kpi-value" data-draw="s-ing" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="s-ing-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Gastos y pagos sin soporte (Bs)</p><p class="ft-kpi-value" data-draw="s-gas" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="s-gas-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Por revisar (Bs)</p><p class="ft-kpi-value" data-draw="s-rev" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="s-rev-n">—</p></div>
+      <div class="ft-card"><p class="ft-kpi-label">Más de 30 días pendientes</p><p class="ft-kpi-value" data-draw="s-30" data-source="bancos">—</p><p class="ft-kpi-note" data-draw="s-30-n">—</p></div>
+    </div>
+    <section class="ft-sec">
+      <h2>Sin soporte por tipo</h2>
+      <p>Millones de Bs del período. Un gasto sin factura no es deducible de ISLR ni da crédito fiscal de IVA.</p>
+      <div class="ft-chart" data-draw="sop-chart" data-source="bancos"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Lista para buscar soportes</h2>
+      <p>Cada movimiento con el documento que falta. Ordena por monto o por días para priorizar.</p>
+      <div data-draw="g-soporte" data-source="bancos"></div>
+    </section>
+  </section>
+
+  <!-- ================= WHATSAPP ================= -->
+  <section id="whatsapp" class="ft-panel" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+    <div class="ft-kpis" data-draw="wa-kpis" data-source="egresos"></div>
+    <section class="ft-sec">
+      <h2>Egresos reportados en el chat</h2>
+      <p>Cada mensaje del chat de egresos que trae un monto, cruzado con las salidas de los bancos (mismo monto, hasta 2 días antes y 4 después). Cuando el mensaje trae la imagen de la transferencia, el agente lee del comprobante el monto, la referencia, el banco y el beneficiario. Se actualiza cada noche con el chat que subas a Drive.</p>
+      <div data-draw="g-wa" data-source="egresos"></div>
+    </section>
+  </section>
+
+  <!-- ================= CUADRE ================= -->
+  <section id="cuadre" class="ft-panel" role="tabpanel" aria-labelledby="tab-cuadre" hidden>
+    <section class="ft-sec">
+      <h2>Cada pestaña del Excel contra este tablero</h2>
+      <p>Total del Excel es lo que muestra la fila de totales de cada pestaña. Total de las filas es la suma de todas las facturas y notas anotadas en esa pestaña. Si no coinciden, la explicación dice por qué. Este cuadre no depende de los filtros.</p>
+      <div data-draw="g-cuadre" data-source="cuadre"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Números de factura que no están en el Excel</h2>
+      <p>Huecos en la numeración de las facturas de 8 dígitos. Cada uno debe ser una factura anulada en PS Kloud o una venta que falta anotar.</p>
+      <div data-draw="g-huecos" data-source="huecos"></div>
+    </section>
+    <section class="ft-sec">
+      <h2>Filas del Excel con avisos</h2>
+      <p>Números repetidos, anuladas con pago, fechas escritas como texto y otras cosas que conviene corregir en el Excel.</p>
+      <div data-draw="g-avisos" data-source="facturas"></div>
+    </section>
+  </section>
+
+
+  <details id="notas">
+    <summary>Cómo se calculan estas cifras</summary>
+    <ul>
+      <li>Facturas: todas las filas de las pestañas mensuales de enero 2025 en adelante, una por fila, sin descartar ninguna: facturas, notas de entrega (B000 y NE) y notas de consignación (0000-). El mes es el de la pestaña. Las anuladas y las notas de entrega no suman en lo facturado ni en la cobranza: las notas solo acompañan la entrega de mercancía. De enero a octubre 2025 el Excel tiene un formato más simple, sin fechas ni montos de pago: esas filas salen como «Sin control de pago» y no cuentan en por cobrar.</li>
+      <li>Por cobrar: facturas con monto y sin pago registrado. Vencido: más de 15 días desde la recepción.</li>
+      <li>Bancos: cada mes leído del PDF cuadra con el saldo final del banco. Los traspasos entre cuentas de FUNTOPIA se emparejan entre bancos por monto y fecha (hasta 3 días).</li>
+      <li>Soporte: comisiones, intereses e inversiones se soportan con el propio estado de cuenta; pagos al SENIAT necesitan su planilla; entradas necesitan factura; pagos a terceros, nómina y compras necesitan factura o recibo.</li>
+      <li>Flujo de caja: es una estimación, no un compromiso. Usa los mismos datos del tablero; cada supuesto está en «De dónde sale cada número». Las compras de divisas no se restan salvo que lo pidas, porque convierten bolívares en dólares en vez de gastarlos.</li>
+      <li>Alertas: reglas fijas sobre los mismos datos (vencimientos, huecos, meses sin banco, ventas fuera de lo normal, soportes que faltan, fechas de impuestos). Las fechas de impuestos son del calendario 2026; el de 2027 hay que cargarlo cuando salga.</li>
+    </ul>
+  </details>
+</div>
+
+<script src="ft-core.js"></script>
+<script src="ft-flujo.js"></script>
+<script src="ft-vistas.js"></script>
+<script src="ft-nuevo.js"></script>
+<script src="ft-ui.js"></script>
